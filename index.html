@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>重慶 8 日旅遊書</title>
+<meta name="claude:search" content="手機版團體旅遊書，涵蓋重慶、南川、酉陽、黔江八天考察參訪行程。可查看集合資訊、航班、每日行程與景點介紹、住宿飯店、氣溫穿著與出入境須知。風格像一本紅色封面的旅行手冊，以每日卡片與景點照片呈現。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 親切、清楚的團體旅遊手冊，長輩也好讀
+   IDEA: 一本隨身的紅色旅行小冊——封面、目錄頁籤、每日一頁
+   PICTURE: 原手冊封面海報當首屏，各日景點照片橫滑
+   COLOUR and TYPE: 火鍋紅 #b8231b 主色、夜江墨綠 #12302f 輔色、金 #d99a2b 點綴；Noto Serif TC 標題＋系統黑體內文
+   LAYOUT: 單欄手機優先，黏頂頁籤列，每日卡片＋可展開景點 */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f2,#0f1716);--card:light-dark(#fff,#18211f);--ink:light-dark(#1d1a17,#efe9e1);--mute:light-dark(#6b625a,#a99f94);--red:light-dark(#b8231b,#e5554a);--deep:#12302f;--gold:light-dark(#a86f0e,#e3ac4a);--line:light-dark(#eadfd3,#2a3533)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:26px;margin-bottom:14px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+section{padding:28px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+a{color:var(--red)}
+.nw{white-space:nowrap}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#fff}
+.hero img{display:block;width:100%;max-height:78vh;object-fit:cover;object-position:top}
+.hero .t{padding:18px 16px 22px;max-width:720px;margin:0 auto}
+.hero h1{font-size:clamp(28px,7.5vw,40px)}
+.hero p{margin:6px 0 0;color:#cfe0dc}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{background:rgba(255,255,255,.12);border-radius:99px;padding:3px 12px;font-size:14px}
+#today{display:none;margin-top:14px;background:var(--gold);color:#1d1a17;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:700;width:100%;min-height:48px;cursor:pointer}
+</style>
+<header class="hero">
+  <img src="img/cover.jpg" alt="重慶8日封面：洪崖洞、長江索道、烏江畫廊、濯水古鎮">
+  <div class="t">
+    <h1>重慶．南川．酉陽．黔江 8 日</h1>
+    <p>考察參訪｜115 年（2026）12/16（三）– 12/23（三）</p>
+    <div class="chips"><span>團號 1216</span><span>聯絡人 許家旭 先生</span></div>
+    <button id="today" type="button"></button>
+  </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--red);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.nav .in{display:flex;gap:2px;overflow-x:auto;max-width:720px;margin:0 auto;scrollbar-width:none}
+.nav a{flex:none;color:#fff;text-decoration:none;padding:12px 14px;font-size:16px;font-weight:600;min-height:46px}
+.nav a.on{background:rgba(0,0,0,.18)}
+</style>
+<nav class="nav"><div class="in">
+  <a href="#meet">集合</a><a href="#flight">航班</a><a href="#days">行程</a><a href="#hotel">住宿</a><a href="#weather">天氣</a><a href="#notice">須知</a><a href="#memo">備忘</a>
+</div></nav>
+
+<main class="wrap">
+
+<style>
+.big{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;color:var(--red);line-height:1.15}
+.kv{display:grid;grid-template-columns:5.2em 1fr;gap:6px 10px;margin-top:10px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.tel{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.tel:first-of-type{border-top:0}
+.tel b{display:block}.tel small{color:var(--mute);font-size:14px}
+.tel a{flex:none;background:var(--red);color:#fff;text-decoration:none;border-radius:99px;padding:9px 16px;font-weight:700;min-height:44px;display:flex;align-items:center}
+</style>
+<section id="meet">
+  <h2>集合資訊</h2>
+  <div class="card">
+    <div class="big">12/16（三）16:50</div>
+    <dl class="kv">
+      <dt>地點</dt><dd>桃園機場 第二航廈</dd>
+      <dt>櫃檯</dt><dd>中國航空｜中華航空代辦團體櫃台 <b>7 號櫃檯後方</b></dd>
+      <dt>送機</dt><dd>林先生</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <div class="tel"><div><b>許家旭 先生</b><small>團體聯絡人｜0932-557-836</small></div><a href="tel:0932557836">撥打</a></div>
+    <div class="tel"><div><b>林先生</b><small>送機人員｜0910-127-490</small></div><a href="tel:0910127490">撥打</a></div>
+    <div class="tel"><div><b>許先生（臺北）</b><small>緊急聯絡人｜0971-731-378</small></div><a href="tel:0971731378">撥打</a></div>
+  </div>
+</section>
+
+<style>
+.fl{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center}
+.fl .d{font-weight:700;color:var(--mute);font-size:15px}
+.fl .tm{font-family:"Noto Serif TC",serif;font-size:24px;font-weight:900;white-space:nowrap}
+.fl .ar{text-align:center;color:var(--mute);font-size:14px;border-bottom:2px dashed var(--line);padding-bottom:2px}
+.fl .c{font-size:15px}
+</style>
+<section id="flight">
+  <h2>航班</h2>
+  <div class="card">
+    <div class="d fl"><span class="d">去程｜12/16（三）</span></div>
+    <div class="fl" style="margin-top:8px">
+      <div><div class="tm">19:25</div><div class="c">桃園</div></div>
+      <div class="ar">中國航空 CA410</div>
+      <div style="text-align:right"><div class="tm">23:00</div><div class="c">重慶</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="d fl"><span class="d">回程｜12/23（三）</span></div>
+    <div class="fl" style="margin-top:8px">
+      <div><div class="tm">15:15</div><div class="c">重慶</div></div>
+      <div class="ar">中國航空 CA409</div>
+      <div style="text-align:right"><div class="tm">18:20</div><div class="c">桃園</div></div>
+    </div>
+  </div>
+  <p style="color:var(--mute);font-size:15px">親友接機可洽桃園機場旅客服務中心 (03)383-4631 查詢班機抵達時間。</p>
+</section>
+
+<style>
+.dtabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.dtabs a{flex:none;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:6px 12px;text-align:center;min-width:58px;line-height:1.25}
+.dtabs a b{display:block;font-size:17px}.dtabs a small{font-size:13px;color:var(--mute)}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:18px}
+.day.now{outline:3px solid var(--gold)}
+.dh{background:var(--red);color:#fff;padding:14px 16px}
+.dh .n{font-size:14px;opacity:.9}
+.dh h3{font-size:22px;margin-top:2px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;background:var(--deep)}
+.gal img{flex:none;width:86%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start;display:block}
+.gal img:only-child{width:100%}
+.db{padding:14px 16px}
+.meals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.meals div{background:light-dark(#f6efe7,#212b29);border-radius:10px;padding:6px 8px;font-size:14px;line-height:1.35}
+.meals small{display:block;color:var(--mute);font-size:13px}
+.stay{font-size:15px;color:var(--mute);margin:0 0 8px}
+.stay b{color:var(--ink)}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:12px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--red);flex:none}
+details[open] summary::after{content:"－"}
+details p{margin:0 0 14px;color:light-dark(#3b352f,#d6cfc6)}
+.intro{margin:0 0 6px}
+</style>
+<section id="days">
+  <h2>每日行程</h2>
+  <div class="dtabs" id="dtabs"></div>
+  <div id="daylist"></div>
+</section>
+
+<style>
+.htl{width:100%;border-collapse:collapse;font-size:16px}
+.htl td,.htl th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.htl th{font-size:14px;color:var(--mute);font-weight:600}
+.htl td:first-child{white-space:nowrap;font-weight:700}
+.htl a{white-space:nowrap}
+</style>
+<section id="hotel">
+  <h2>住宿飯店</h2>
+  <div class="card" style="padding:6px 12px">
+    <table class="htl"><thead><tr><th>日期</th><th>飯店</th></tr></thead><tbody id="htl"></tbody></table>
+  </div>
+  <p style="color:var(--mute);font-size:15px">飯店電話為中國大陸號碼，從台灣手機撥打請加 +86 並去掉開頭的 0。行程、住宿僅供參考，如遇不可抗力因素將更換同等級旅館。</p>
+</section>
+
+<style>
+.wx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.wx div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.wx b{display:block;font-family:"Noto Serif TC",serif;font-size:18px}
+.wx .r{font-size:22px;font-weight:800;white-space:nowrap;color:var(--red)}
+.wx small{color:var(--mute);font-size:13px}
+</style>
+<section id="weather">
+  <h2>氣溫與穿著</h2>
+  <div class="wx">
+    <div><b>重慶</b><span class="r">6–14℃</span><small>平均低／高溫</small></div>
+    <div><b>南川</b><span class="r">8–12℃</span><small>平均低／高溫</small></div>
+    <div><b>黔江</b><span class="r">4–12℃</span><small>平均低／高溫</small></div>
+  </div>
+  <div class="card">12 月中已入冬，整體<b>濕冷</b>，山區更明顯。建議洋蔥式穿法：保暖防風外套、羽絨衣、毛衣，以及<b>防滑保暖鞋</b>（金佛山棧道、古鎮石階多）。蒲花暗河洞內全年約 22℃。<br><small style="color:var(--mute)">115 年 12 月中參考值，僅供參考。</small></div>
+</section>
+
+<style>
+.warn{background:light-dark(#fdecea,#3a1d1b);border:1px solid light-dark(#f3c3bd,#6b2e29);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.warn h3{font-size:19px;color:var(--red);margin-bottom:6px}
+.warn ul,.card ul{margin:0;padding-left:1.2em}
+.warn li,.card li{margin:4px 0}
+.card h3{font-size:19px;margin-bottom:6px}
+</style>
+<section id="notice">
+  <h2>旅客須知</h2>
+  <div class="warn">
+    <h3>最重要的三件事</h3>
+    <ul>
+      <li><b>打火機、火柴禁止帶入大陸機場</b>，通關前未丟棄被查獲罰 RMB 5,000 元。</li>
+      <li><b>禁止從中國大陸帶任何肉類製品回台</b>（含肉乾、香腸、泡麵肉包、含肉零食等），初犯罰新台幣 20 萬元，累犯最高 100 萬元。</li>
+      <li><b>行動電源、鋰電池只能放手提行李</b>，不可託運；須 20000mAh 以下且有清楚的 3C 標示，否則會被中國海關沒收。</li>
+    </ul>
+  </div>
+  <details class="card" style="border:1px solid var(--line)"><summary>出境：行李與安檢</summary>
+    <ul>
+      <li>請準時於集合時間抵達機場。</li>
+      <li>護照、證件、現金、貴重物品請隨身攜帶，勿放託運行李。</li>
+      <li>手提液體：每瓶 100ml 以內，全部裝入一個 1 公升以內的透明夾鏈袋，安檢時單獨取出。</li>
+      <li>手提行李約 56×36×23 公分、7 公斤（以航空公司公告為準）。</li>
+      <li>水果刀、指甲剪、自拍棒、腳架（收合超過 25 公分）須託運。</li>
+      <li>旅途中需用的藥品、嬰兒食品等液體，向安檢人員申報後可攜帶；處方藥請備有同名證明文件。</li>
+      <li>攜帶現金上限：新台幣 10 萬元、外幣等值美金 1 萬元、人民幣 2 萬元。</li>
+    </ul>
+  </details>
+  <details class="card" style="border:1px solid var(--line)"><summary>入境回台：可以帶什麼</summary>
+    <ul>
+      <li>免稅菸酒（滿 20 歲）：酒 1 公升、捲菸 200 支或雪茄 25 支或菸絲 1 磅。</li>
+      <li>旅客攜帶貨樣完稅價格新台幣 1.2 萬元以下免稅；自用行李物品總值逾新台幣 2 萬元須申報。</li>
+      <li>現金上限：新台幣 10 萬元、人民幣 2 萬元；外幣超過等值美金 1 萬元須申報。</li>
+      <li><b>不可帶：</b>新鮮水果、植物、土壤、活動物、所有肉類及其製品（含真空包裝、乾燥、加工品）、蛋品、生乳及鮮奶類食品。</li>
+      <li>不確定是否要申報，請走紅線檯向海關詢問。勿替他人攜帶物品。</li>
+      <li>海關免付費電話 0800-005-055</li>
+    </ul>
+  </details>
+  <details class="card" style="border:1px solid var(--line)"><summary>電壓與插頭</summary>
+    <p style="margin:0">中國大陸電壓 <b>220V</b>（台灣 110V）。插座為兩腳扁型或八字扁腳型。手機、相機充電器多為 100–240V 可直接使用，吹風機等電器請先確認電壓。</p>
+  </details>
+  <details class="card" style="border:1px solid var(--line)"><summary>其他提醒</summary>
+    <ul>
+      <li>護照、貴重物品及金錢請小心保管。</li>
+      <li>行程中若自行放棄景點或餐食，視同自動放棄；老人票不退差額。</li>
+    </ul>
+  </details>
+</section>
+
+<style>
+#memoTxt{width:100%;min-height:160px;font:16px/1.6 inherit;font-family:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+#memoTxt:focus{outline:3px solid var(--gold);outline-offset:1px}
+.foot{color:var(--mute);font-size:14px;padding:24px 0 40px;text-align:center}
+</style>
+<section id="memo">
+  <h2>我的備忘錄</h2>
+  <textarea id="memoTxt" placeholder="記下購物清單、集合時間、想買的伴手禮…"></textarea>
+  <p id="memoSt" style="color:var(--mute);font-size:14px;margin:6px 0 0">只存在你這支手機的瀏覽器裡，別人看不到。</p>
+</section>
+
+<p class="foot">祝大家平安快樂，期待下一次再一起出發！</p>
+</main>
+
+<script>
+{
+const D=[
+{d:"12/16",w:"三",r:"桃園機場 → 重慶",m:["敬請自理","敬請自理","敬請自理"],h:"曦越雅高鉑爾曼酒店",i:["d1a"],
+ intro:"今日於桃園機場集合，搭機飛往「重慶」，抵達後入住飯店休息。",
+ s:[["重慶","簡稱巴、渝，別稱山城、江城、霧都、橋都、8D 魔幻城，是中國的直轄市與國家中心城市。位於西南部長江與嘉陵江交匯處，擁有超過 3,000 年歷史，是巴蜀文化發祥地之一。四面環山、兩江環繞，入夜登高遠眺，萬家燈火映著江面，景色不遜香港維多利亞港。"]]},
+{d:"12/17",w:"四",r:"重慶市區",m:["酒店內用","中式合菜","中式合菜"],h:"曦越雅高鉑爾曼酒店",i:["d2a","d2b","d2c"],
+ s:[["長江索道（單程）","最能體會重慶「立體交通」與山城樣貌的體驗。坐纜車飛渡長江，在空中欣賞著名的重慶景色。"],
+ ["白象居大樓","重慶最出名的住宅大樓之一，人氣像商場。24 層樓卻沒有電梯——山城的坡度直接嵌進樓裡：1 樓接濱江路、10 樓接白象街、15 樓接解放東路。從 1 樓進去可能突然變成 10 樓，再爬幾層出去又成了 1 樓，連外送員都常迷路。30 多年的老大廈如今隨旅遊熱潮爆紅，老住戶在門廊聊天，遊客與小攤川流不息。"],
+ ["皇冠大扶梯","連接兩路口與菜園壩火車站的路口大電扶梯，1996 年啟用。全長 112 公尺、提升高度 52.7 公尺、傾斜 30 度，全程約 2 分 30 秒，是亞洲第二長的一級提升坡地大電扶梯。"],
+ ["戴家巷崖壁步道","渝中區嘉陵江畔的歷史老街，緊鄰洪崖洞、與解放碑步行街一街之隔。步道立於懸崖上，下方是嘉陵江，黃葛樹茂密，是拍照打卡的好地方，周邊也有許多道地重慶小吃。"],
+ ["洪崖洞夜景","重慶必遊夜景。吊腳樓建築入夜亮燈，宛如《神隱少女》現實版。可在千廝門大橋上欣賞全景，或漫步古街品嚐當地美食。"]]},
+{d:"12/18",w:"五",r:"重慶 → 南川",m:["酒店內用","中式合菜","中式合菜"],h:"福朋喜來登酒店（南川）",i:["d3a","d3b","d3c"],
+ s:[["金佛山景區（換乘車＋往返索道＋山頂交通車）","重慶唯一的世界自然遺產（2014 年列入），也是國家 5A 級景區，以生物多樣性與喀斯特地貌聞名。最高峰海拔 2,238 米，夏秋晚晴時落日把山崖映成金色，宛如金身大佛，因而得名，被譽為「東方的阿爾卑斯山」。"],
+ ["金龜朝陽","金佛山絕壁西緣，海拔 1,800～2,100 米，緩坡與絕壁組成一隻巨大金龜的形狀（高約 300 米、長約 500 米），夕陽照射時金光閃閃。也是俯瞰整個金佛山的最佳觀景點。"],
+ ["絕壁棧道","全長 3.5 公里，其中 1.5 公里建在近乎垂直的崖壁上，離地 40～50 米，步步驚心。串連金龜朝陽、箭竹海、靈官洞、生態石林等景點。"]]},
+{d:"12/19",w:"六",r:"南川 → 酉陽 → 黔江",m:["酒店內用","中式合菜","中式合菜"],h:"貴豐金瀾酒店（黔江）",i:["d4a","d4b","d4c"],
+ s:[["烏江畫廊（含遊船）","位於酉陽西部、與貴州交界，集峽谷風光、千年古鎮與土家族苗族風情於一體。兩岸是高聳的喀斯特峽谷，「山似斧劈、水如碧玉」，乘船如行走在山水畫長卷中。"],
+ ["龔灘古鎮","烏江畫廊的核心景點，建於烏江與阿蓬江交匯處的懸崖上，已有 1,800 多年歷史。明清土家族吊腳樓層層疊疊掛在絕壁上，是國家 4A 級景區。"],
+ ["桃花源景區","國家 5A 級景區，被考證為陶淵明《桃花源記》的現實原型地，融合溶洞奇觀、秦晉歷史文化與土家族、苗族民俗。"],
+ ["酉州古城","緊鄰桃花源，全長 1.3 公里，以土家族吊腳樓為主。城內有土司府、擺手堂、民俗博物館，200 多家商鋪販售土家織錦、苗族銀飾與特色美食，夜間常有擺手舞、篝火晚會。"]]},
+{d:"12/20",w:"日",r:"黔江 → 重慶",m:["酒店內用","中式合菜","中式合菜"],h:"曦越雅高鉑爾曼酒店",i:["d5a","d5b","d5c"],
+ s:[["濯水風雨橋","又稱滄浪橋，位於黔江區濯水鎮，橫跨阿蓬江，由橋、塔、亭三部分組成。橋身為純木榫卯結構，橋內擺有紅漆長凳。"],
+ ["濯水古鎮","黔江區的歷史文化名鎮、國家 5A 級景區，以風雨廊橋與夜景聞名。廊橋可遮風擋雨，橋下溪水潺潺，古樸寧靜。"],
+ ["蒲花暗河（含遊船）","由暗河、溶洞、峽谷組成。乘船進入溶洞約八分鐘，洞內溪水碧綠清澈，可見陡峭岩壁與天生橋，全年恆溫約 22℃。赤穴溶洞內有千丘梯田、滴水蓮花等鐘乳石奇觀。"]]},
+{d:"12/21",w:"一",r:"重慶市區",m:["酒店內用","中式合菜","中式合菜"],h:"曦越雅高鉑爾曼酒店",i:["d6a","d6b","d6c"],
+ s:[["北倉文創園區","由老紡織倉庫改造，保留工業遺跡風貌，有小隱無二、北倉竹澗等特色店舖與北倉圖書館。"],
+ ["輕軌穿樓（大溪溝站 → 李子壩站）與觀景台","李子壩站是重慶第一座與住商大樓共構的高架車站，列車直接從大樓中穿過，形成著名的「輕軌穿樓」畫面。"],
+ ["十八梯","渝中區連接上下半城的百年老街，因古井距石梯十八步而得名。改造後融合吊腳樓舊貌與現代商街。"],
+ ["星光 68 廣場","位於江北區觀音橋商圈的高端購物中心，2019 年被評為國家五星購物中心。"]]},
+{d:"12/22",w:"二",r:"重慶・大足",m:["酒店內用","中式合菜","中式合菜"],h:"曦越雅高鉑爾曼酒店",i:["d7a","d7b","d7c"],
+ s:[["大足石刻（含交通車＋講解）","主要開鑿於唐宋時期的摩崖石刻，以佛教題材為主，寶頂山與北山造像最著名。1999 年列為世界文化遺產。"],
+ ["光環購物公園","2021 年開幕，招牌是「沐光森林」——縱貫 7 層樓、高約 40 公尺的室內垂直植物園，有 20 米高的室內瀑布與空中步道，常被拿來與新加坡星耀樟宜相比。"],
+ ["長嘉匯夜景觀景台","位於南岸區南濱路、長江與嘉陵江交匯處，正面無遮擋遠眺渝中半島、江北嘴、朝天門與來福士，是觀賞重慶魔幻夜景的「C 位」。"]]},
+{d:"12/23",w:"三",r:"重慶 → 桃園機場",m:["酒店餐盒","敬請自理","敬請自理"],h:"溫暖的家",i:["d8a","d8b","d8c"],
+ outro:"之後專車前往機場辦理登機，搭乘 CA409（15:15）返回臺灣，結束愉快的重慶八日之旅。",
+ s:[["中山四路","民國歷史建築與名人故居林立，綠樹成蔭，被譽為「重慶最美街道」之一。現存桂園、周公館、特園等 16 處抗戰遺址，又稱「抗戰文化一條街」。"],
+ ["桂園","原為張治中將軍私邸，因其父名「桂徵」及院內兩株桂花樹而得名。1945 年重慶談判期間作為中共代表會面場所，同年 10 月 10 日在此簽署《雙十協定》。"]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+$("dtabs").innerHTML=D.map((x,k)=>`<a href="#day${k+1}"><b>D${k+1}</b><small>${x.d}</small></a>`).join("");
+$("daylist").innerHTML=D.map((x,k)=>`<article class="day" id="day${k+1}">
+<div class="dh"><div class="n">第 ${k+1} 天｜${x.d}（${x.w}）</div><h3>${esc(x.r)}</h3></div>
+<div class="gal">${x.i.map(f=>`<img src="img/${f}.jpg" alt="" loading="lazy">`).join("")}</div>
+<div class="db">
+<div class="meals">${["早餐","午餐","晚餐"].map((n,j)=>`<div><small>${n}</small>${esc(x.m[j])}</div>`).join("")}</div>
+<p class="stay">住宿：<b>${esc(x.h)}</b></p>
+${x.intro?`<p class="intro">${esc(x.intro)}</p>`:""}
+${x.s.map(a=>`<details><summary>${esc(a[0])}</summary><p>${esc(a[1])}</p></details>`).join("")}
+${x.outro?`<p class="intro" style="margin-top:10px">${esc(x.outro)}</p>`:""}
+</div></article>`).join("");
+const H=[["12/16","重慶","曦越雅高鉑爾曼酒店","023-88708888"],["12/17","重慶","曦越雅高鉑爾曼酒店","023-88708888"],["12/18","南川","福朋喜來登酒店","023-81115888"],["12/19","黔江","貴豐金瀾酒店","023-81589999"],["12/20","重慶","曦越雅高鉑爾曼酒店","023-88708888"],["12/21","重慶","曦越雅高鉑爾曼酒店","023-88708888"],["12/22","重慶","曦越雅高鉑爾曼酒店","023-88708888"]];
+$("htl").innerHTML=H.map(h=>`<tr><td>${h[0]}</td><td>${h[2]}<br><small style="color:var(--mute)">${h[1]}｜<a href="tel:+86${h[3].replace(/^0|-/g,"")}">${h[3]}</a></small></td></tr>`).join("")+`<tr><td>12/23</td><td>臺北 溫暖的家</td></tr>`;
+// today
+const t=new Date();
+if(t.getFullYear()===2026&&t.getMonth()===11&&t.getDate()>=16&&t.getDate()<=23){
+  const n=t.getDate()-15,b=$("today");b.style.display="block";b.textContent=`今天是第 ${n} 天，看今日行程 →`;
+  $("day"+n).classList.add("now");b.addEventListener("click",()=>$("day"+n).scrollIntoView({behavior:"smooth"}));
+}
+// memo
+const ta=$("memoTxt");
+try{ta.value=localStorage.getItem("cq1216-memo")||""}catch(e){}
+ta.addEventListener("input",()=>{try{localStorage.setItem("cq1216-memo",ta.value)}catch(e){$("memoSt").textContent="此瀏覽器無法儲存，請另行記錄。"}});
+// nav highlight
+const links=[...document.querySelectorAll(".nav a")];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id))}},{rootMargin:"-40% 0px -55% 0px"});
+links.forEach(l=>{const s=document.querySelector(l.getAttribute("href"));if(s)io.observe(s)});
+}
+</script>
+</body>
+</html>
